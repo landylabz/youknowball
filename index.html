@@ -47,7 +47,7 @@
     .player-card.flash-wrong{border-color:var(--red);box-shadow:0 0 0 1px var(--red);animation:shake .35s ease}
     @keyframes popCorrect{0%,100%{transform:scale(1)}40%{transform:scale(1.015)}}
     @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-    .card-ghost-num{position:absolute;top:-10px;right:-6px;font-family:var(--font-d);font-size:96px;color:rgba(255,18,0,.05);line-height:1;pointer-events:none;user-select:none}
+    .card-ghost-num{position:absolute;bottom:6px;right:12px;font-family:var(--font-d);font-size:84px;color:rgba(255,18,0,.05);line-height:1;pointer-events:none;user-select:none}
     .player-number{font-family:var(--font-d);font-size:52px;color:var(--red);line-height:1}
     .player-name{font-family:var(--font-h);font-size:24px;font-weight:900;text-transform:uppercase;color:var(--white);letter-spacing:.5px;line-height:1.1;margin-top:2px}
     .player-pos{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ash);margin-top:6px}
@@ -62,7 +62,7 @@
     @keyframes hintIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
     .hint-label{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);min-width:80px}
     .hint-val{font-family:var(--font-h);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--white)}
-    .hint-btn{width:100%;background:transparent;border:1px dashed #333;border-radius:10px;padding:10px 16px;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ash);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+    .hint-btn{width:100%;background:transparent;border:1px dashed #333;border-radius:10px;padding:10px 16px;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--white);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
     .hint-btn:hover{border-color:var(--red);color:var(--red)}
     .input-wrap{position:relative}
     .guess-input{width:100%;background:var(--dark);border:1.5px solid var(--slate);border-radius:12px;padding:15px 18px;font-family:var(--font-h);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--white);outline:none;transition:border-color .2s;-webkit-appearance:none;caret-color:var(--red)}
@@ -117,18 +117,23 @@
     .section-kicker{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
     .strip-grid{display:flex;flex-direction:column;gap:8px}
     .strip-grid .upnext-card{margin-bottom:0}
-    @media (min-width:640px){.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}
     .upnext{margin:26px 0 6px}
     .upnext-kicker{text-align:center;font-family:var(--font-d);font-size:12px;letter-spacing:4px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
-    .upnext-card{display:flex;align-items:center;gap:12px;background:var(--dark);border:1px solid var(--slate);border-radius:14px;padding:12px 16px;margin-bottom:8px;text-decoration:none;transition:border-color .2s,transform .2s}
+    .upnext-card{display:block;background:var(--dark);border:1px solid var(--slate);border-radius:14px;padding:12px 16px;margin-bottom:8px;text-decoration:none;transition:border-color .2s,transform .2s}
     .upnext-card:hover{border-color:var(--red);transform:translateY(-2px)}
-    .upnext-meta{flex:1}
+    .upnext-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .upnext-title{font-family:var(--font-d);font-size:17px;letter-spacing:1px;color:var(--white);line-height:1}
-    .upnext-hook{font-size:12px;color:var(--ash);margin-top:3px;line-height:1.45}
+    .upnext-hook{font-size:12px;color:var(--ash);margin-top:4px;line-height:1.45}
     .upnext-play{font-size:13px;font-weight:800;letter-spacing:1px;color:var(--red);white-space:nowrap}
-    .how-link{display:flex;justify-content:center;padding:24px 20px 10px}
-    .how-link button{background:none;border:none;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ash);padding:10px}
-    .how-link button span{color:var(--red)}
+    /* ── premise tagline (under header) ── */
+    .tagline{padding:16px 20px 2px}
+    .tagline-main{font-family:var(--font-d);font-size:27px;letter-spacing:3px;text-transform:uppercase;color:var(--white);line-height:1}
+    .tagline-main span{color:var(--red)}
+    .tagline-sub{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ash);margin-top:5px;line-height:1.5}
+    /* ── side rail: invisible wrapper on mobile, right column on desktop ── */
+    #rail{display:contents}
+    #railBoard{display:none}
+    .footer-copy{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#333;margin-top:10px}
     footer{padding:38px 20px 52px;border-top:1px solid var(--slate);margin-top:30px}
     .footer-wm{font-family:var(--font-d);font-size:38px;letter-spacing:2px;color:#222;line-height:1}
     .footer-links{display:flex;gap:20px;margin:16px 0}
@@ -171,6 +176,17 @@
       .pill{padding:6px 8px;font-size:9px;letter-spacing:.5px}
       .rules-btn{width:26px;height:26px;font-size:12px;flex-shrink:0}
     }
+    /* ── desktop (>=1024px): two columns — game left, rail right ── */
+    @media (min-width:1024px){
+      #site{max-width:1140px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"header header" "tag tag" "game rail" "footer footer";column-gap:28px}
+      .site-header{grid-area:header}
+      .tagline{grid-area:tag}
+      #home-game{grid-area:game;min-width:0}
+      #rail{grid-area:rail;display:flex;flex-direction:column;gap:30px;min-width:0;padding:30px 20px 6px 0}
+      #rail .home-section{padding:0}
+      #railBoard{display:block}
+      footer{grid-area:footer}
+    }
 </style>
 </head>
 <body>
@@ -184,38 +200,54 @@
     </div>
   </header>
 
+  <div class="tagline">
+    <div class="tagline-main">Name That <span>College</span></div>
+    <div class="tagline-sub">10 NFL players a day. Name where they played college ball.</div>
+  </div>
+
   <section id="home-game">
     <div id="game-root"></div>
   </section>
 
-  <div class="how-link"><button id="howLink">How to play <span>&rarr;</span></button></div>
-
+  <aside id="rail">
   <section class="home-section" id="moreGames">
     <div class="section-kicker">More games</div>
     <div class="strip-grid">
       <a class="upnext-card" href="/streaker.html">
-        <div class="upnext-meta">
+        <div class="upnext-top">
           <div class="upnext-title">Streaker</div>
-          <div class="upnext-hook">Name colleges back-to-back. Don't break the chain.</div>
+          <div class="upnext-play">PLAY &gt;</div>
         </div>
-        <div class="upnext-play">PLAY &gt;</div>
+        <div class="upnext-hook">Name colleges back-to-back. Don't break the chain.</div>
       </a>
       <a class="upnext-card" href="/nts.html">
-        <div class="upnext-meta">
+        <div class="upnext-top">
           <div class="upnext-title">Name That Squad</div>
-          <div class="upnext-hook">Which NFL offense is this? The colleges tell all.</div>
+          <div class="upnext-play">PLAY &gt;</div>
         </div>
-        <div class="upnext-play">PLAY &gt;</div>
+        <div class="upnext-hook">Which NFL offense is this? The colleges tell all.</div>
       </a>
       <a class="upnext-card" href="/pitstops.html">
-        <div class="upnext-meta">
+        <div class="upnext-top">
           <div class="upnext-title">Career Pit Stops</div>
-          <div class="upnext-hook">Follow the trail. Name the player.</div>
+          <div class="upnext-play">PLAY &gt;</div>
         </div>
-        <div class="upnext-play">PLAY &gt;</div>
+        <div class="upnext-hook">Follow the trail. Name the player.</div>
       </a>
     </div>
   </section>
+
+  <section class="home-section" id="railBoard">
+    <div class="section-kicker">Leaderboard</div>
+    <a class="upnext-card" href="/leaderboard.html#daily">
+      <div class="upnext-top">
+        <div class="upnext-title">Today's Leaderboard</div>
+        <div class="upnext-play">VIEW &gt;</div>
+      </div>
+      <div class="upnext-hook">See where you stack up against today's players.</div>
+    </a>
+  </section>
+  </aside>
 
   <footer>
     <div class="footer-wm">YOUKNOWBALL.</div>
@@ -224,6 +256,7 @@
       <a href="/">Daily Game</a>
     </div>
     <div class="footer-note">New players daily at midnight</div>
+    <div class="footer-copy">&copy; <span id="copyYear">2026</span> YouKnowBall</div>
   </footer>
 </div>
 <div id="modal-root"></div>
@@ -422,6 +455,8 @@ function bumpStreak() {
 }
 function renderHeader() {
   document.getElementById('dayPill').textContent = 'DAY #' + dayNum;
+  const cy = document.getElementById('copyYear');
+  if (cy) cy.textContent = new Date().getFullYear();
   const s = getStreak();
   const pill = document.getElementById('streakPill');
   if (s.count > 0) { pill.style.display = ''; pill.textContent = s.count + ' Day Streak'; }
@@ -431,7 +466,6 @@ function renderHeader() {
 async function init() {
   renderHeader();
   document.getElementById('rulesBtn').addEventListener('click', showRules);
-  document.getElementById('howLink').addEventListener('click', showRules);
   try {
     const { data, error } = await sb
       .from('players')
@@ -546,25 +580,25 @@ function render() {
         <div class="upnext">
           <div class="upnext-kicker">Up next</div>
           <a class="upnext-card" href="/streaker.html">
-            <div class="upnext-meta">
+            <div class="upnext-top">
               <div class="upnext-title">Streaker</div>
-              <div class="upnext-hook">Name colleges back-to-back. Don't break the chain.</div>
+              <div class="upnext-play">PLAY &gt;</div>
             </div>
-            <div class="upnext-play">PLAY &gt;</div>
+            <div class="upnext-hook">Name colleges back-to-back. Don't break the chain.</div>
           </a>
           <a class="upnext-card" href="/nts.html">
-            <div class="upnext-meta">
+            <div class="upnext-top">
               <div class="upnext-title">Name That Squad</div>
-              <div class="upnext-hook">Which NFL offense is this? The colleges tell all.</div>
+              <div class="upnext-play">PLAY &gt;</div>
             </div>
-            <div class="upnext-play">PLAY &gt;</div>
+            <div class="upnext-hook">Which NFL offense is this? The colleges tell all.</div>
           </a>
           <a class="upnext-card" href="/pitstops.html">
-            <div class="upnext-meta">
+            <div class="upnext-top">
               <div class="upnext-title">Career Pit Stops</div>
-              <div class="upnext-hook">Follow the trail. Name the player.</div>
+              <div class="upnext-play">PLAY &gt;</div>
             </div>
-            <div class="upnext-play">PLAY &gt;</div>
+            <div class="upnext-hook">Follow the trail. Name the player.</div>
           </a>
         </div>
         <div class="midnight-note">New players every day at midnight</div>
